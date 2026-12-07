@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Land Cover Change Explorer</title>
+  <meta name="description" content="Interactive Leaflet map of a simulated land cover change study: two classified dates, a change layer and the accuracy assessment sample.">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Land Cover Change Explorer</h1>
+      <p class="sub">Simulated 3 × 3 km study area, 10 m pixels, 2018 and 2024</p>
+    </div>
+    <a class="repo-link" href="https://github.com/Reuel-lab/landcover-change-detection" id="repo-link">Source and method</a>
+  </header>
+
+  <main class="layout">
+    <div id="map" aria-label="Map of the simulated study area"></div>
+
+    <aside class="panel" aria-label="Map controls and results">
+      <section>
+        <h2>Layers</h2>
+        <fieldset class="base-layers">
+          <legend>Background</legend>
+          <label><input type="radio" name="base" value="true_colour" checked> True colour, 2024</label>
+          <label><input type="radio" name="base" value="lc2018"> Land cover, 2018</label>
+          <label><input type="radio" name="base" value="lc2024"> Land cover, 2024</label>
+        </fieldset>
+        <label class="check"><input type="checkbox" id="toggle-change" checked> Change, 2018–2024</label>
+        <label class="slider">Change layer opacity
+          <input type="range" id="change-opacity" min="0" max="100" value="85">
+        </label>
+        <label class="check"><input type="checkbox" id="toggle-points"> Validation points, 2024</label>
+      </section>
+
+      <section>
+        <h2>Legend</h2>
+        <div id="legend-classes" class="legend"></div>
+        <div id="legend-change" class="legend"></div>
+        <div class="legend">
+          <span class="swatch dot" style="background:#2f855a"></span> Correctly mapped point<br>
+          <span class="swatch dot" style="background:#c53030"></span> Mapped class differs from reference
+        </div>
+      </section>
+
+      <section>
+        <h2>Results</h2>
+        <div id="accuracy"></div>
+        <table id="areas">
+          <thead><tr><th>Class</th><th>2018 ha</th><th>2024 ha</th><th>Change</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="note" id="veg-loss"></p>
+      </section>
+
+      <p class="note">The imagery and reference data are simulated, so the map shows no real place. Coordinates are metres on a local grid from the south-west corner.</p>
+    </aside>
+  </main>
+
+  <div id="coords" aria-live="polite"></div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
